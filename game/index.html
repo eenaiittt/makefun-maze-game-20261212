@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Firefly Maze — a maze lit by your own light</title>
+  <meta name="description" content="Cross three dark gardens as a firefly: dewdrops refill your light, shadow wisps steal it, and the violet gate waits at the far corner.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%23ffd166'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23fff3c4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <div>
+        <strong>Firefly Maze</strong>
+        <small>螢火蟲迷宮 · three nights, one light</small>
+      </div>
+    </div>
+    <p class="tagline">You can only see what your light touches.</p>
+  </header>
+
+  <main class="layout">
+    <section class="stage" aria-label="Maze">
+      <canvas id="board" width="960" height="640"></canvas>
+      <div id="overlay" class="overlay"></div>
+      <p id="toast" class="toast" hidden></p>
+    </section>
+
+    <aside class="sidebar" aria-label="Run status">
+      <div class="card hud-card">
+        <p class="hud-level" id="hud-level">Night 1 · Night Garden</p>
+        <div class="hud-grid">
+          <div><span>Time</span><strong id="hud-time">0:00</strong></div>
+          <div><span>Steps</span><strong id="hud-steps">0</strong></div>
+          <div><span>Dewdrops</span><strong id="hud-dewdrops">0 / 6</strong></div>
+          <div><span>Explored</span><strong id="hud-explored">0%</strong></div>
+        </div>
+        <div class="light-row">
+          <span>Light</span>
+          <div class="light-track"><div id="light-fill" class="light-fill"></div></div>
+          <strong id="hud-light">100</strong>
+        </div>
+        <div class="tool-row">
+          <button type="button" id="btn-burst">✦ Burst <span id="hud-bursts">✦✦✦</span></button>
+          <button type="button" id="btn-compass">➤ Compass <span id="hud-compasses">➤➤➤</span></button>
+          <button type="button" id="btn-restart">Restart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Garden map</h2>
+        <canvas id="minimap" width="260" height="196"></canvas>
+        <p class="map-note">Corridors appear as you explore. The violet dot is the gate — once you have seen it.</p>
+      </div>
+
+      <div class="card howto">
+        <h2>How to play</h2>
+        <ul>
+          <li><strong>Move</strong> with WASD or arrow keys, or click a lit corridor.</li>
+          <li><strong>Light drains</strong> every second. Dewdrops refill it; wisps steal it.</li>
+          <li><strong>Space</strong> bursts your light to reveal the garden.</li>
+          <li><strong>C</strong> points a compass at the violet gate.</li>
+          <li>Reach the gate in all three nights. Fastest dawn wins.</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

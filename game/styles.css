@@ -1,0 +1,324 @@
+/* Firefly Maze page styling. The canvas draws the garden itself;
+   this file only lays out the page, HUD and overlay panels. */
+
+:root {
+  --night: #0b1026;
+  --deep: #070a1a;
+  --panel: #121a38;
+  --panel-edge: #26335f;
+  --text: #eef2ff;
+  --muted: #9aa7c7;
+  --amber: #ffd166;
+  --dew: #8be9fd;
+  --gate: #c77dff;
+  --hedge: #2e7d4f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(1100px 520px at 18% -8%, #1b2750 0%, transparent 60%),
+    radial-gradient(900px 480px at 92% 0%, #14261f 0%, transparent 55%),
+    var(--deep);
+  color: var(--text);
+  font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 18px 24px 6px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand strong {
+  display: block;
+  font-size: 24px;
+  letter-spacing: 0.02em;
+}
+
+.brand small {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.brand-dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3c4 0 26%, var(--amber) 42%, rgba(255, 209, 102, 0.12) 72%);
+  box-shadow: 0 0 26px rgba(255, 209, 102, 0.75);
+}
+
+.tagline {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 960px) 300px;
+  gap: 20px;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 14px 24px 28px;
+  align-items: start;
+}
+
+.stage {
+  position: relative;
+}
+
+#board {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--panel-edge);
+  border-radius: 18px;
+  background: var(--night);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  background: rgba(5, 8, 22, 0.42);
+  border-radius: 18px;
+}
+
+.overlay[hidden] {
+  display: none;
+}
+
+.panel {
+  max-width: 560px;
+  text-align: center;
+  background: rgba(13, 19, 43, 0.92);
+  border: 1px solid var(--panel-edge);
+  border-radius: 20px;
+  padding: 30px 36px 32px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--amber);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.panel h1,
+.panel h2 {
+  margin: 0 0 12px;
+  font-size: 52px;
+  line-height: 1.05;
+}
+
+.panel h2 {
+  font-size: 40px;
+}
+
+.premise {
+  margin: 0 auto 18px;
+  color: #cdd7f5;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px 22px;
+  margin: 0 auto 20px;
+  text-align: left;
+  font-size: 14px;
+}
+
+.control-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+}
+
+.control-row strong {
+  color: var(--text);
+  font-weight: 600;
+  text-align: right;
+}
+
+.best {
+  color: var(--dew);
+  margin: 0 0 16px;
+}
+
+.panel button,
+.tool-row button {
+  border: 1px solid #8a6a1f;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffe29a, var(--amber));
+  color: #2a1e04;
+  font: inherit;
+  font-weight: 800;
+  padding: 13px 30px;
+  cursor: pointer;
+}
+
+.panel button:hover,
+.tool-row button:hover {
+  filter: brightness(1.06);
+}
+
+.toast {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  margin: 0;
+  max-width: 86%;
+  background: rgba(10, 15, 36, 0.92);
+  border: 1px solid var(--panel-edge);
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.sidebar {
+  display: grid;
+  gap: 16px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  border-radius: 18px;
+  padding: 18px;
+}
+
+.card h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+}
+
+.hud-level {
+  margin: 0 0 14px;
+  color: var(--amber);
+  font-weight: 800;
+  font-size: 17px;
+}
+
+.hud-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.hud-grid span,
+.light-row span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hud-grid strong {
+  font-size: 26px;
+}
+
+.light-row {
+  display: grid;
+  grid-template-columns: 44px 1fr 36px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.light-track {
+  height: 14px;
+  border-radius: 999px;
+  background: #0a0f28;
+  overflow: hidden;
+}
+
+.light-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f59e0b, var(--amber), #fff3c4);
+  transition: width 0.2s linear;
+}
+
+.light-fill.low {
+  background: linear-gradient(90deg, #dc2626, #f97316);
+}
+
+.tool-row {
+  display: grid;
+  gap: 9px;
+}
+
+.tool-row button {
+  padding: 10px 14px;
+  font-size: 14px;
+}
+
+#minimap {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: var(--deep);
+}
+
+.map-note,
+.howto li {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.howto ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 7px;
+}
+
+.howto strong {
+  color: var(--text);
+}
+
+@media (max-width: 1080px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .tagline {
+    display: none;
+  }
+}
